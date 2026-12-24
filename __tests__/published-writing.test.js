@@ -23,7 +23,6 @@ test('published writing links to the article and uses its existing cover', () =>
     const matches = cards.filter(card => card.getAttribute('href') === articleUrl);
 
     expect(matches).toHaveLength(1);
-    expect(cards[0]).toBe(matches[0]);
     expect(matches[0].querySelector('h3').textContent).toBe(articleTitle);
     expect(matches[0].querySelector('.writing-card-meta').textContent).toContain('Nov 2026');
     expect(matches[0].querySelector('img').getAttribute('src')).toBe(articleImage);
@@ -100,4 +99,19 @@ test('the career timeline includes the article before the November certification
     expect(entries[articleIndex].dataset.year).toBe('Nov 2026');
     expect(entries[articleIndex].querySelector('.tl-title').textContent.trim()).toBe(articleTitle);
     expect(entries[articleIndex].querySelector('img').getAttribute('src')).toBe(articleImage);
+});
+
+test('every external post is also listed in published writing and the career timeline', () => {
+    const parse = file => new DOMParser().parseFromString(fs.readFileSync(path.join(root, file), 'utf8'), 'text/html');
+    const links = (page, selector) => Array.from(page.querySelectorAll(selector)).map(a => a.getAttribute('href'));
+    const writing = links(parse('index.html'), '#writing a');
+    const timeline = parse('career-timeline.html');
+    const journey = links(timeline, '.tl-item a');
+
+    externalPosts.forEach(post => {
+        expect(writing).toContain(post.externalUrl);
+        expect(journey).toContain(post.externalUrl);
+    });
+    const stat = Array.from(timeline.querySelectorAll('.ms-card')).find(card => card.textContent.includes('Tech Community features'));
+    expect(Number(stat.querySelector('.ms-n').textContent)).toBe(externalPosts.length);
 });

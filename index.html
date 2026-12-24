@@ -706,6 +706,24 @@
           <p class="section-description">Articles published on Microsoft Tech Community’s Educator Developer Blog</p>
         </div>
         <div class="writing-grid">
+          <a class="writing-card glass-morphism" href="https://techcommunity.microsoft.com/blog/educatordeveloperblog/microsoft-foundry-for-local-government-what-it-is-what-you-still-own-and-where-t/4573214" target="_blank" rel="noopener">
+            <img class="writing-card-img" src="Images/blog/foundry-local-government.webp" alt="" loading="lazy">
+            <div class="writing-card-body">
+              <span class="writing-card-meta">Microsoft Tech Community · Dec 2026</span>
+              <h3>Microsoft Foundry for Local Government: What It Is, What You Still Own, and Where to Start</h3>
+              <p>What Foundry’s models, agents, knowledge, and tools do, and which responsibilities stay with the municipality.</p>
+              <span class="writing-card-cta">Read on Tech Community ↗</span>
+            </div>
+          </a>
+          <a class="writing-card glass-morphism" href="https://techcommunity.microsoft.com/blog/educatordeveloperblog/the-model-watches-sewer-cctv-with-azure-content-understanding-in-microsoft-found/4560075" target="_blank" rel="noopener">
+            <img class="writing-card-img" src="https://raw.githubusercontent.com/JonEricEubanks/public-assets/main/images/sewer-cctv-header.svg" alt="" loading="lazy">
+            <div class="writing-card-body">
+              <span class="writing-card-meta">Microsoft Tech Community · Nov 2026</span>
+              <h3>The Model Watches: Sewer CCTV with Azure Content Understanding in Microsoft Foundry</h3>
+              <p>How an AI first pass and a human reviewer work through sewer inspection video, with measured run times and cost.</p>
+              <span class="writing-card-cta">Read on Tech Community ↗</span>
+            </div>
+          </a>
           <a class="writing-card glass-morphism" href="https://techcommunity.microsoft.com/blog/educatordeveloperblog/vector-search-vs-knowledge-graphs-where-microsoft-fabric-graph-fits/4561849" target="_blank" rel="noopener">
             <img class="writing-card-img" src="Images/blog/fabric-graph-cover.jpg" alt="" loading="lazy">
             <div class="writing-card-body">
@@ -792,6 +810,35 @@
             <div class="image-container" style="background-image: url('https://raw.githubusercontent.com/JonEricEubanks/CivicLens/main/src/Assets/Homescreen%20(3).png');">
             </div>
             <p>CivicLens — 5-Stage Municipal Intelligence Agent</p>
+          </div>
+
+          <!-- TRACE Resilience Investigator -->
+          <div class="link-container modal-trigger"
+               data-modal-title="TRACE Resilience Investigator — Microsoft Agent-a-thon Entry"
+               data-modal-image="Images/trace-cover.webp"
+               data-modal-slideshow="executive-summary-trace,Images/trace-water-main.webp,Images/trace-verifier.webp,Images/trace-foundry-run.webp,Images/trace-architecture.webp"
+               data-modal-descriptions="Built for the Microsoft Agent-a-thon, December 2026. TRACE pairs municipal GIS maps with Microsoft Foundry agents to investigate storms, water-main breaks, and parade routes. Code calculates the spatial evidence, agents explain it, an independent verifier recomputes the storm investigation's claims, and only a person can approve. The Foundry project holds 15 agent assets, including 4 hosted workflows. The public demo uses synthetic incidents; the water workflows require a staff sign-in.||🔧 Water-Main Break: The app follows the pipe network from a break to candidate isolation valves and modeled service impacts. Ending the trace at the first valve changes the modeled count from 15 services to 10, and TRACE marks that run as limited in scope rather than implying service was restored. Illustration of the demo.||🔎 Independent Verifier: In a planted-error test, a draft stated 403.792 m. Separate code recalculated 366.292 m from the coordinates and blocked the claim from being published.||📡 Foundry Trace: One recorded storm run. The orchestrator called a read-only evidence tool three times before the model answered. No agent has a tool that can approve or change records.||📐 Runtime Architecture: React and ArcGIS on Azure Static Web Apps, an Azure Functions API with a deterministic spatial engine, Microsoft Foundry agents, Fabric IQ and Work IQ knowledge, Azure Content Understanding for field video, and Microsoft Entra ID throughout."
+               data-modal-link="https://jolly-coast-010a8c40f.3.azurestaticapps.net/"
+               data-kpi-icon=""
+               data-kpi-value="15"
+               data-kpi-title="Foundry Agent Assets">
+            <div class="image-container" style="background-image: url('Images/trace-cover.webp');">
+            </div>
+            <p>TRACE — Evidence-First Resilience Investigator</p>
+          </div>
+
+          <!-- AI Security & Client Briefings -->
+          <div class="link-container modal-trigger"
+               data-modal-title="AI Security &amp; Client Briefings — Microsoft Foundry + Power Automate"
+               data-modal-image="Images/briefings-cover.webp"
+               data-modal-slideshow="executive-summary-briefings,Images/briefings-microsoft.webp,Images/briefings-esri.webp,Images/briefings-client.webp,Images/briefings-flows.webp"
+               data-modal-descriptions="Three Power Automate flows built at MGP that turn public feeds into short Teams briefings: Microsoft security advisories, Esri ArcGIS posts, and news from client communities. Each flow sends the source text to a model deployed in Microsoft Foundry through its chat completion endpoint, then posts an Adaptive Card that links back to the original.||🔐 Daily Microsoft Security Digest: Reads the Microsoft Security Response Center feed, filters out informational changes and products the team does not use, and summarizes what is left. The flow counts the advisories itself, so the totals never depend on the model.||🌐 Esri ArcGIS Notices: Runs when Esri publishes a post. The model reads the article and returns its type, affected products, Esri's guidance, and any CVEs, and is told to write not stated rather than guess.||🏢 Client Watch: Loops through a SharePoint list of client communities, reads each new public news post, and flags what matters for GIS, Microsoft 365, or the client relationship in the matching Teams channel. Client name hidden.||🔁 Flow Design: Prompts limit the model to the supplied text and tell it to ignore any instructions inside an article. Every card is labeled AI-generated and asks readers to check the source before acting."
+               data-kpi-icon=""
+               data-kpi-value="3"
+               data-kpi-title="Automated Briefing Feeds">
+            <div class="image-container" style="background-image: url('Images/briefings-cover.webp');">
+            </div>
+            <p>AI Security &amp; Client Briefings — Foundry + Power Automate</p>
           </div>
 
           <!-- Sewer CCTV AI Review (MGP proof of concept) -->
@@ -1310,7 +1357,7 @@
           <p class="section-description">Industry certifications first, then hands-on Microsoft Applied Skills and completed training</p>
         </div>
         <div class="credential-group" data-credential-type="certification">
-          <h3 class="credential-group-title">Certifications <span class="credential-count">7</span></h3>
+          <h3 class="credential-group-title">Certifications <span class="credential-count">9</span></h3>
           <div class="certification-container">
             <ul>
               <li>
@@ -1320,6 +1367,24 @@
                      data-modal-image="Images/ai-transformation-leader.png"
                      data-modal-link="https://learn.microsoft.com/api/credentials/share/en-us/JonEricEubanks/3816AC9CBC5047DD?sharingId=A81001FBB40B8274">
                   Microsoft Certified: AI Transformation Leader
+                </div>
+              </li>
+              <li>
+                <div class="certification-item modal-trigger" role="button" tabindex="0"
+                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"
+                     data-modal-title="GitHub Copilot Certification"
+                     data-modal-image="Images/github-copilot-certification.webp"
+                     data-modal-link="https://learn.microsoft.com/api/credentials/share/en-us/JonEricEubanks/590128666371921C?sharingId=A81001FBB40B8274">
+                  GitHub Copilot Certification
+                </div>
+              </li>
+              <li>
+                <div class="certification-item modal-trigger" role="button" tabindex="0"
+                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"
+                     data-modal-title="Activate Organizational Intelligence with Microsoft IQ - Proficient"
+                     data-modal-image="Images/microsoft-iq-proficient.webp"
+                     data-modal-link="https://www.credly.com/badges/bfefc847-ac4a-4191-862c-394cdabfc413">
+                  Activate Organizational Intelligence with Microsoft IQ - Proficient <span class="credential-issuer">· Microsoft</span>
                 </div>
               </li>
               <li>
