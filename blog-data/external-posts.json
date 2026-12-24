@@ -1,5 +1,27 @@
 [
   {
+    "id": "ext-foundry-local-government",
+    "title": "Microsoft Foundry for Local Government: What It Is, What You Still Own, and Where to Start",
+    "category": "ai-copilot",
+    "excerpt": "A practical guide to Microsoft Foundry for local government, covering models, agents, knowledge, tools, and the responsibilities municipalities retain.",
+    "tags": ["Microsoft Foundry", "AI Governance", "Local Government", "AI Agents"],
+    "image": "https://raw.githubusercontent.com/JonEricEubanks/public-assets/main/images/municipal-foundry-daylight-hero.gif",
+    "date": "2026-12-01T12:00:00.000Z",
+    "source": "Microsoft Tech Community",
+    "externalUrl": "https://techcommunity.microsoft.com/blog/educatordeveloperblog/microsoft-foundry-for-local-government-what-it-is-what-you-still-own-and-where-t/4573214"
+  },
+  {
+    "id": "ext-sewer-cctv-content-understanding",
+    "title": "The Model Watches: Sewer CCTV with Azure Content Understanding in Microsoft Foundry",
+    "category": "ai-copilot",
+    "excerpt": "How Azure Content Understanding, Power Automate, SharePoint, and a canvas app help inspectors review AI-proposed findings from sewer inspection videos.",
+    "tags": ["Microsoft Foundry", "Azure Content Understanding", "Power Automate", "Public Works"],
+    "image": "https://raw.githubusercontent.com/JonEricEubanks/public-assets/main/images/sewer-cctv-header.svg",
+    "date": "2026-11-07T12:00:00.000Z",
+    "source": "Microsoft Tech Community",
+    "externalUrl": "https://techcommunity.microsoft.com/blog/educatordeveloperblog/the-model-watches-sewer-cctv-with-azure-content-understanding-in-microsoft-found/4560075"
+  },
+  {
     "id": "ext-fabric-graph-vector-search",
     "title": "Vector Search vs. Knowledge Graphs: Where Microsoft Fabric Graph Fits",
     "category": "ai-copilot",

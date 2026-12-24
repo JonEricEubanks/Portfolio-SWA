@@ -29,3 +29,38 @@ describe('BlogManager chat context', () => {
         expect(ctx[0].url).toContain('techcommunity');
     });
 });
+
+test('new Tech Community posts render in the AI filter and open their articles', () => {
+    const externalPosts = require('../blog-data/external-posts.json');
+    const manager = createBlogManager();
+    manager.posts = [];
+    manager.externalPosts = externalPosts;
+    manager.currentFilter = 'ai-copilot';
+    manager.currentPage = 1;
+    manager.postsPerPage = 6;
+    document.body.innerHTML = '<div><div id="blog-posts-container"><div id="empty-blog-state"><p></p></div></div></div>';
+    manager.postsContainer = document.getElementById('blog-posts-container');
+    manager.emptyState = document.getElementById('empty-blog-state');
+    manager.checkScheduledPosts = jest.fn();
+    manager.renderPagination = jest.fn();
+    manager.renderPosts();
+
+    const ids = ['ext-foundry-local-government', 'ext-sewer-cctv-content-understanding'];
+    const cards = Array.from(manager.postsContainer.querySelectorAll('.blog-card'));
+    expect(cards.slice(0, 2).map(card => card.dataset.postId)).toEqual(ids);
+
+    const open = jest.spyOn(window, 'open').mockImplementation(() => null);
+    for (const id of ids) {
+        const post = externalPosts.find(item => item.id === id);
+        const card = cards.find(item => item.dataset.postId === id);
+        expect(card.querySelector('.blog-title').textContent).toBe(post.title);
+        expect(card.querySelector('img').getAttribute('src')).toBe(post.image);
+        expect(manager.getPostsForContext()).toContainEqual(expect.objectContaining({
+            title: post.title,
+            url: post.externalUrl
+        }));
+        manager.openExternalPost(id);
+        expect(open).toHaveBeenLastCalledWith(post.externalUrl, '_blank', 'noopener,noreferrer');
+    }
+    open.mockRestore();
+});
