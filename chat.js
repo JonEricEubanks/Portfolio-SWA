@@ -693,11 +693,11 @@ class JonEricChatBot {
         this.tourActive = true;
         const stops = [
             { id: 'awards',         msg: '**Stop 1 — Featured Work:** Three projects JonEric led that won global Microsoft competitions: CivicGrant IQ (Best IQ Agent, ~31,000 contestants), CivicLens (Best Agent, ~1,000 contestants), and the ELM app (Best in Automation, live in 6 municipalities).' },
-            { id: 'writing',        msg: '**Stop 2 — Published Writing:** His Microsoft Tech Community articles on multi-agent patterns in Microsoft Foundry, Copilot Studio harnesses, and CivicGrant IQ.' },
+            { id: 'writing',        msg: '**Stop 2 — Published Writing:** His Microsoft Tech Community articles on Microsoft Foundry for local government, AI review of sewer inspection video, multi-agent patterns, and CivicGrant IQ.' },
             { id: 'ai-apps',        msg: '**Stop 3 — AI Agents:** CivicGrant IQ, CivicLens, MAINTAIN AI, and Kaizen AI — multi-agent systems he built solo.' },
             { id: 'lowcode',        msg: '**Stop 4 — Low-Code Apps:** Power Platform apps for municipal clients, including ELM and LISA, a GIS agent that automates 3,600+ property lookups a year.' },
             { id: 'dashboards',     msg: '**Stop 5 — Dashboards:** Power BI and Smartsheet dashboards, including oversight of a $7.2M capital project and $53M in rental assistance.' },
-            { id: 'certifications', msg: '**Stop 6 — Certifications:** Microsoft Certified: AI Transformation Leader, GitHub Certified: Agentic AI Developer, Azure AI Fundamentals, two Microsoft Applied Skills, and more.' },
+            { id: 'certifications', msg: '**Stop 6 — Certifications:** Microsoft Certified: AI Transformation Leader, GitHub Copilot Certification, GitHub Certified: Agentic AI Developer, Azure AI Fundamentals, two Microsoft Applied Skills, and more.' },
             { id: 'contact',        msg: '**Stop 7 — Contact:** Tour complete. JonEric is open to AI Engineer roles — connect on LinkedIn, email joneric11@gmail.com, or download the résumé.' },
         ];
         this.addMessage(`Starting portfolio tour — ${stops.length} stops. Say "stop tour" at any time to exit.`, 'ai', false, true);

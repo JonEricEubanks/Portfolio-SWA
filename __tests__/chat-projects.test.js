@@ -128,3 +128,19 @@ describe('formatMessage', () => {
         expect(bot.formatMessage('Intro\n- one\n- two')).toBe('Intro<br><ul><li>one</li><li>two</li></ul>');
     });
 });
+
+test('every AI project slide has a caption and every local image exists', () => {
+    createChatBotWithPage();
+    const cards = document.querySelectorAll('#ai-apps .modal-trigger');
+    const titles = Array.from(cards).map(card => card.dataset.modalTitle);
+    expect(titles.some(title => title.startsWith('TRACE Resilience Investigator'))).toBe(true);
+    expect(titles.some(title => title.startsWith('AI Security & Client Briefings'))).toBe(true);
+
+    cards.forEach(card => {
+        const slides = card.dataset.modalSlideshow.split(',');
+        expect(card.dataset.modalDescriptions.split('||')).toHaveLength(slides.length);
+        [card.dataset.modalImage, ...slides]
+            .filter(slide => slide.startsWith('Images/'))
+            .forEach(image => expect(fs.existsSync(path.join(__dirname, '..', image))).toBe(true));
+    });
+});

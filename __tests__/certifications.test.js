@@ -76,7 +76,7 @@ test('the career timeline links to the new certification', () => {
 
 test('PMP is removed while the Google project management certificate remains', () => {
     const group = document.querySelector('#certifications [data-credential-type="certification"]');
-    expect(group.querySelector('.credential-count').textContent).toBe('7');
+    expect(group.querySelector('.credential-count').textContent).toBe('9');
     expect(group.textContent).not.toMatch(/\bPMP\b|\bPMI\b/i);
     expect(group.textContent).toContain('Google Project Management Professional Certificate');
     expect(document.querySelector('a[href*="joneric-eubanks-pmp-developer"]')).not.toBeNull();
@@ -122,4 +122,22 @@ test('the chatbot tour and frontend context omit the PMP claim', () => {
     }
 
     expect(bot.buildContextPrompt()).not.toMatch(/\bPMP\b|\bPMI\b/i);
+});
+
+test('the GitHub Copilot certification appears on the page, timeline, and in chat answers', () => {
+    const title = 'GitHub Copilot Certification';
+    const link = 'https://learn.microsoft.com/api/credentials/share/en-us/JonEricEubanks/590128666371921C?sharingId=A81001FBB40B8274';
+    const credential = document.querySelector(
+        `#certifications [data-credential-type="certification"] [data-modal-title="${title}"]`
+    );
+    expect(credential.getAttribute('data-modal-link')).toBe(link);
+
+    const timelineHtml = fs.readFileSync(path.join(root, 'career-timeline.html'), 'utf8');
+    const timeline = new DOMParser().parseFromString(timelineHtml, 'text/html');
+    const entry = timeline.querySelector(`[data-year="Dec 2026"] a[href="${link}"]`);
+    expect(entry.closest('.tl-item').textContent).toContain('December 16, 2026');
+
+    jest.resetModules();
+    const { JonEricChatBot } = require('../chat.js');
+    expect(new JonEricChatBot().getCredentialsResponse()).toContain(title);
 });
