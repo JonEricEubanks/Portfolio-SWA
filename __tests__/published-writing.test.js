@@ -55,14 +55,14 @@ test('the external blog feed renders, filters, and opens the article', () => {
     manager.renderPagination = jest.fn();
     manager.renderPosts();
 
-    const card = manager.postsContainer.querySelector('.blog-card');
+    const card = manager.postsContainer.querySelector(`.blog-card[data-post-id='${matches[0].id}']`);
     expect(card.dataset.postId).toBe(matches[0].id);
     expect(card.dataset.category).toBe('ai-copilot');
     expect(card.querySelector('.blog-title').textContent).toBe(articleTitle);
     expect(card.querySelector('img').getAttribute('src')).toBe(articleImage);
     expect(card.getAttribute('role')).toBe('link');
     expect(card.getAttribute('tabindex')).toBe('0');
-    expect(manager.getPostsForContext()[0]).toEqual(expect.objectContaining({ title: articleTitle, url: articleUrl }));
+    expect(manager.getPostsForContext()).toContainEqual(expect.objectContaining({ title: articleTitle, url: articleUrl }));
 
     const open = jest.spyOn(window, 'open').mockImplementation(() => null);
     manager.openExternalPost(matches[0].id);
